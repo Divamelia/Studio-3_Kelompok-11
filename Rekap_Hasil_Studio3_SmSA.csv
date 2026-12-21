@@ -1,0 +1,18 @@
+﻿Rekap Hasil Eksperimen Fine-Tuning – SmSA,,,,,,,,,,,,,,,,,,,
+"Rata-rata dan simpangan baku (SD) dari 3 seed (42, 123, 2026) per kombinasi backbone × strategi · data uji 500 kalimat · kode konfigurasi a7e02c",,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,
+Backbone,Strategi,Jumlah Run,Parameter Total,Parameter Dilatih,% Dilatih,F1 Makro Uji,,Akurasi Uji,,Loss Uji,,F1 Makro Validasi,,Waktu Latih (detik),,Latensi Inferensi (ms/kalimat),,Memori Puncak GPU (MB),
+,,,,,,Rata-rata,SD,Rata-rata,SD,Rata-rata,SD,Rata-rata,SD,Rata-rata,SD,Rata-rata,SD,Rata-rata,SD
+BERT,full,3,"177,855,747","177,855,747",100.0%,0.8019,0.0050,0.8373,0.0050,0.4836,0.0052,0.8558,0.0029,210.5,2.6,2.13,0.26,"4,381",803
+BERT,partial,3,"177,855,747","43,120,131",24.2%,0.7216,0.0456,0.7627,0.0234,0.6063,0.0318,0.8345,0.0110,120.2,2.3,2.01,0.02,"2,933",0
+DistilBERT,full,3,"135,326,979","135,326,979",100.0%,0.7646,0.0172,0.7960,0.0183,0.5971,0.0658,0.8540,0.0104,124.8,1.0,1.01,0.01,"4,006",0
+DistilBERT,partial,3,"135,326,979","21,856,515",16.2%,0.7124,0.0233,0.7333,0.0239,0.6777,0.0618,0.8054,0.0097,66.6,0.6,0.98,0.01,"2,351",0
+IndoBERT,full,3,"124,443,651","124,443,651",100.0%,0.8630,0.0186,0.8947,0.0076,0.3483,0.0199,0.9071,0.0041,184.9,2.4,2.01,0.02,"3,845",0
+IndoBERT,partial,3,"124,443,651","43,120,131",34.7%,0.8814,0.0128,0.9107,0.0083,0.2637,0.0204,0.9085,0.0050,118.8,1.1,2.01,0.01,"2,728",0
+,,,,,,,,,,,,,,,,,,,
+Catatan:,,,,,,,,,,,,,,,,,,,
+"• Sel hijau = nilai terbaik pada kolom tersebut (F1/akurasi tertinggi; loss, waktu, latensi, memori terendah).",,,,,,,,,,,,,,,,,,,
+"• SD adalah simpangan baku sampel (n−1) antar 3 seed. Rata-rata dan SD dihitung dengan rumus dari sheet ""Hasil per Run"".",,,,,,,,,,,,,,,,,,,
+• Strategi: full = seluruh parameter dilatih; partial = embedding + separuh lapisan awal dibekukan (head baru 3 kelas).,,,,,,,,,,,,,,,,,,,
+• Latensi inferensi hanya sebanding bila dijalankan dalam satu sesi/GPU yang sama.,,,,,,,,,,,,,,,,,,,
+• Sumber data: hasil_smsa_a7e02c.csv dan rekap_agregat_smsa_a7e02c.csv (dibuat otomatis oleh notebook).,,,,,,,,,,,,,,,,,,,
